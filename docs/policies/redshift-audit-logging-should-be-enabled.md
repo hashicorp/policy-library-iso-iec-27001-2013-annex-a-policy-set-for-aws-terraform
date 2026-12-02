@@ -18,7 +18,7 @@ This rule is covered by the [redshift-audit-logging-should-be-enabled](https://g
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `bucketNames` | Comma-separated list of Amazon S3 bucket names for storing audit logs. | `string` | `""` | `{ format: csv }` |
+| `bucketNames` | List of Amazon S3 bucket names for storing audit logs. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 

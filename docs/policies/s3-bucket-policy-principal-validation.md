@@ -18,11 +18,11 @@ This rule is covered by the [s3-bucket-policy-principal-validation](https://gith
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `awsPrincipals` | Comma-separated list of principals such as IAM User ARNs, IAM Role ARNs, and AWS accounts. You must provide the full ARN or use partial matching. For example, "arn:aws:iam::AccountID:role/role_name" or "arn:aws:iam::AccountID:role/*". If the provided value is not an exact match with the principal ARN specified in the bucket policy, the rule is NON_COMPLIANT. | `string` | `""` | `{ format: csv }` |
-| `servicePrincipals` | Comma-separated list of service principals, for example 'cloudtrail.amazonaws.com, lambda.amazonaws.com'. | `string` | `""` | `{ format: csv }` |
-| `federatedUsers` | Comma-separated list of identity providers for web identity federation such as Amazon Cognito and SAML identity providers. For example 'cognito-identity.amazonaws.com, arn:aws:iam::111122223333:saml-provider/my-provider'. | `string` | `""` | `{ format: csv }` |
-| `ipAddresses` | Comma-separated list of CIDR formatted IP addresses, for example '10.0.0.1, 192.168.1.0/24, 2001:db8::/32'. | `string` | `""` | `{ format: csv }` |
-| `vpcIds` | Comma-separated list of Amazon Virtual Private Clouds (Amazon VPC) IDs, for example 'vpc-1234abc0, vpc-ab1234c0'. | `string` | `""` | `{ format: csv }` |
+| `awsPrincipals` | List of principals such as IAM User ARNs, IAM Role ARNs, and AWS accounts. You must provide the full ARN or use partial matching. For example, "arn:aws:iam::AccountID:role/role_name" or "arn:aws:iam::AccountID:role/*". If the provided value is not an exact match with the principal ARN specified in the bucket policy, the rule is NON_COMPLIANT. | `list(string)` | `[]` | - |
+| `servicePrincipals` | List of service principals, for example 'cloudtrail.amazonaws.com' and 'lambda.amazonaws.com'. | `list(string)` | `[]` | - |
+| `federatedUsers` | List of identity providers for web identity federation such as Amazon Cognito and SAML identity providers. For example 'cognito-identity.amazonaws.com' and 'arn:aws:iam::111122223333:saml-provider/my-provider'. | `list(string)` | `[]` | - |
+| `ipAddresses` | List of CIDR formatted IP addresses, for example '10.0.0.1', '192.168.1.0/24' and '2001:db8::/32'. | `list(string)` | `[]` | - |
+| `vpcIds` | List of Amazon Virtual Private Clouds (Amazon VPC) IDs, for example 'vpc-1234abc0' and 'vpc-ab1234c0'. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 

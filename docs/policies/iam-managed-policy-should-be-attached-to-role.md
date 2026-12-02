@@ -18,7 +18,7 @@ This rule is covered by the [iam-managed-policy-should-be-attached-to-role](http
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `managedPolicyArns` | Comma-separated list of AWS managed policy Amazon Resource Names (ARNs). | `string` | `""` | `{ format: csv }` |
+| `managedPolicyArns` | List of AWS managed policy Amazon Resource Names (ARNs). | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 

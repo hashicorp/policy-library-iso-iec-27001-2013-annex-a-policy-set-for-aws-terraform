@@ -18,7 +18,7 @@ This rule is covered by the [sagemaker-notebook-instance-kms-key-configured](htt
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `kmsKeyArns` | Comma-separated list of AWS KMS key ARNs allowed for an Amazon SageMaker notebook instance. | `string` | `""` | `{ format: csv }` |
+| `kmsKeyArns` | List of AWS KMS key ARNs allowed for an Amazon SageMaker notebook instance. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 

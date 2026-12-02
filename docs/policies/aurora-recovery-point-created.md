@@ -18,7 +18,6 @@ This rule is covered by the [aurora-recovery-point-created](https://github.com/h
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `resourceTags` | Tags of Aurora DB clusters for the rule to check, in JSON format `{"tagkey" : "tagValue"}`. | `string` | `""` | `{ format: json }` |
 | `resourceId` | ID of Aurora DB cluster for the rule to check. | `string` | `""` | - |
 | `recoveryPointAgeValue` | Numerical value for maximum allowed age. No more than 744 for hours, 31 for days. | `number` | `1` | `{ min: 1, max: 744, integer: true }` |
 | `recoveryPointAgeUnit` | Unit of time for maximum allowed age. Accepted values: 'hours', 'days'. | `string` | `"days"` | `{ allowed_values: ["hours", "days"] }` |

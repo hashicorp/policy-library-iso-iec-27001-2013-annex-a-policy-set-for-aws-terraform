@@ -18,7 +18,7 @@ This rule is covered by the [ec2-instance-profile-required](https://github.com/h
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `IamInstanceProfileArnList` | Comma-separated list of IAM profile Amazon Resource Names (ARNs) that can be attached to Amazon EC2 instances. | `string` | `""` | `{ format: csv }` |
+| `IamInstanceProfileArnList` | List of IAM profile Amazon Resource Names (ARNs) that can be attached to Amazon EC2 instances. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 ```bash

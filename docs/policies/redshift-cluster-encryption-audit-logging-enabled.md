@@ -20,7 +20,7 @@ This rule is covered by the [redshift-cluster-encryption-audit-logging-enabled](
 | --- | --- | --- | --- | --- |
 | `clusterDbEncrypted` | Database encryption is enabled | `bool` | `true` | - |
 | `loggingEnabled` | Audit logging is enabled | `bool` | `true` | - |
-| `nodeTypes` | Specify node type | `string` | `"dc1.large"` | `{ format: csv }` |
+| `nodeTypes` | List of allowed node types | `list(string)` | `["dc1.large"]` | - |
 
 ## Policy Results (Pass)
 

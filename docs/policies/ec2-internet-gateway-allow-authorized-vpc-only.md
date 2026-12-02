@@ -18,7 +18,7 @@ This rule is covered by the [ec2-internet-gateway-allow-authorized-vpc-only](htt
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `authorized_vpc_ids` | Comma-separated list of the authorized VPC IDs with attached IGWs. If parameter is not provided all attached IGWs will be NON_COMPLIANT. | `string` | `""` | `{ format: csv }` |
+| `authorized_vpc_ids` | List of the authorized VPC IDs with attached IGWs. If parameter is not provided all attached IGWs will be NON_COMPLIANT. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 

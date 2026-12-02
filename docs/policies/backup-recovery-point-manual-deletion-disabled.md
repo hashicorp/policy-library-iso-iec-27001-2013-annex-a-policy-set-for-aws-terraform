@@ -18,7 +18,7 @@ This rule is covered by the [backup-recovery-point-manual-deletion-disabled](htt
 
 | Parameter | Description | Type | Default | Constraints |
 | --- | --- | --- | --- | --- |
-| `principalArnList` | Comma-separated list of AWS Identity and Access Management (IAM) Amazon Resource Names (ARNs) for the rule to NOT check. | `string` | `""` | `{ format: csv }` |
+| `principalArnList` | List of AWS Identity and Access Management (IAM) Amazon Resource Names (ARNs) for the rule to NOT check. | `list(string)` | `[]` | - |
 
 ## Policy Results (Pass)
 ```bash
