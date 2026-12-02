@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "servicePrincipals" {
-  value = "cloudtrail.amazonaws.com, lambda.amazonaws.com"
+  value = ["cloudtrail.amazonaws.com", "lambda.amazonaws.com"]
 }
 
 test {

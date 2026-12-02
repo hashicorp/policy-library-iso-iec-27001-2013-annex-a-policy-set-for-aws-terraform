@@ -20,6 +20,11 @@ resources = {
 			"skip_final_snapshot": {
 				"constant_value": true,
 			},
+			"tags": {
+				"constant_value": {
+					"Backup": "enabled",
+				},
+			},
 		},
 		"count":               {},
 		"depends_on":          [],

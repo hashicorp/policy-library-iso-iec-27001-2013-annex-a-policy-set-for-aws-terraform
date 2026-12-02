@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "routeTableIds" {
-  value = "rtb-allowed123"
+  value = ["rtb-allowed123"]
 }
 
 test {

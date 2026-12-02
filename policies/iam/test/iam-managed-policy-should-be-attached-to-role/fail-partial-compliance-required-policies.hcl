@@ -21,7 +21,7 @@ mock "report" {
 }
 
 param "managedPolicyArns" {
-  value = "arn:aws:iam::aws:policy/ReadOnlyAccess,arn:aws:iam::aws:policy/SecurityAudit,arn:aws:iam::aws:policy/ViewOnlyAccess"
+  value = ["arn:aws:iam::aws:policy/ReadOnlyAccess", "arn:aws:iam::aws:policy/SecurityAudit", "arn:aws:iam::aws:policy/ViewOnlyAccess"]
 }
 
 test {

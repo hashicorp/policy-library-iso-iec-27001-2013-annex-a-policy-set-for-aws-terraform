@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "vpcIds" {
-  value = "vpc-1234abc0, vpc-ab1234c0"
+  value = ["vpc-1234abc0", "vpc-ab1234c0"]
 }
 
 test {

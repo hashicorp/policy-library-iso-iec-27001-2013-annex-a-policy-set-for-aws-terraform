@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "bucketNames" {
-  value = "my-audit-logs-bucket,another-bucket"
+  value = ["my-audit-logs-bucket", "another-bucket"]
 }
 
 test {

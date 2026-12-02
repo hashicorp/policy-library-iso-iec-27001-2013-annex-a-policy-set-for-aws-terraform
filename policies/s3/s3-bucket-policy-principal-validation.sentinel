@@ -15,20 +15,20 @@ import "strings"
 import "types"
 
 # Parameters
-# awsPrincipals: Comma-separated list of IAM User ARNs, IAM Role ARNs, and AWS accounts
-param awsPrincipals default ""
+# awsPrincipals: List of IAM User ARNs, IAM Role ARNs, and AWS accounts
+param awsPrincipals default []
 
-# servicePrincipals: Comma-separated list of service principals
-param servicePrincipals default ""
+# servicePrincipals: List of service principals
+param servicePrincipals default []
 
-# federatedUsers: Comma-separated list of identity providers for web identity federation
-param federatedUsers default ""
+# federatedUsers: List of identity providers for web identity federation
+param federatedUsers default []
 
-# ipAddresses: Comma-separated list of CIDR formatted IP addresses
-param ipAddresses default ""
+# ipAddresses: List of CIDR formatted IP addresses
+param ipAddresses default []
 
-# vpcIds: Comma-separated list of Amazon VPC IDs
-param vpcIds default ""
+# vpcIds: List of Amazon VPC IDs
+param vpcIds default []
 
 # Constants
 const = {
@@ -39,26 +39,6 @@ const = {
 }
 
 # Helper Functions
-
-# Parse CSV string into list, handling spaces and empty values
-parse_csv = func(csv_string) {
-	if csv_string is "" or csv_string is null {
-		return []
-	}
-
-	# Split by comma and trim spaces
-	items = strings.split(csv_string, ",")
-	result = []
-
-	for items as item {
-		trimmed = strings.trim_space(item)
-		if trimmed is not "" {
-			result = result + [trimmed]
-		}
-	}
-
-	return result
-}
 
 # Check if a principal matches any in the allowed list (supports partial matching)
 principal_matches_allowed = func(principal, allowed_list) {
@@ -407,13 +387,6 @@ generate_violation_message = func(violation) {
 	return "S3 bucket policy '" + violation.address + "' does not have sufficient access restrictions. Bucket policies must restrict access by AWS principals, federated users, service principals, IP addresses, or VPCs that you provide. Each statement in the bucket policy is evaluated against this rule"
 }
 
-# Parse CSV parameters
-aws_principals_list = parse_csv(awsPrincipals)
-service_principals_list = parse_csv(servicePrincipals)
-federated_users_list = parse_csv(federatedUsers)
-ip_list = parse_csv(ipAddresses)
-vpc_list = parse_csv(vpcIds)
-
 # Variables
 bucket_config_resources = tf.config(tfconfig.resources).type(const.resource_s3_bucket).resources
 policy_config_resources = tf.config(tfconfig.resources).type(const.resource_bucket_policy).resources
@@ -432,7 +405,7 @@ violations = collection.reject(policy_config_resources, func(policy) {
 		# No policy content - compliant
 		return true
 	}
-	return validate_policy(policy_content, aws_principals_list, service_principals_list, federated_users_list, ip_list, vpc_list)
+	return validate_policy(policy_content, awsPrincipals, servicePrincipals, federatedUsers, ipAddresses, vpcIds)
 })
 
 summary = {

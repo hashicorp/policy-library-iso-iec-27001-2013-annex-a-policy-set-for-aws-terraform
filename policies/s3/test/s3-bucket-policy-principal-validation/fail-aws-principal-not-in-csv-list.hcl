@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "awsPrincipals" {
-  value = "arn:aws:iam::111122223333:root, arn:aws:iam::444455556666:root"
+  value = ["arn:aws:iam::111122223333:root", "arn:aws:iam::444455556666:root"]
 }
 
 test {

@@ -21,7 +21,7 @@ mock "report" {
 }
 
 param "exemptedProjects" {
-  value = "docker-builder,another-project"
+  value = ["docker-builder", "another-project"]
 }
 
 test {

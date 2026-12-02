@@ -14,7 +14,8 @@ import "collection/maps" as maps
 import "strings"
 
 # Parameters
-param routeTableIds default ""
+# routeTableIds: Optional list of route table IDs that are allowed to have a route to an internet gateway
+param routeTableIds default []
 
 # Constants
 const = {
@@ -28,22 +29,6 @@ const = {
 }
 
 # Functions
-parse_allowed_route_table_ids = func() {
-	if routeTableIds is "" {
-		return []
-	}
-	# Split by comma and trim whitespace
-	ids = strings.split(routeTableIds, ",")
-	trimmed_ids = []
-	for ids as id {
-		trimmed_id = strings.trim_space(id)
-		if trimmed_id != "" {
-			trimmed_ids += [trimmed_id]
-		}
-	}
-	return trimmed_ids
-}
-
 is_internet_gateway = func(gateway_id) {
 	# Check if gateway_id is empty, null, or undefined
 	if gateway_id else "" is "" {
@@ -120,12 +105,11 @@ generate_route_table_violation_message = func(violation) {
 }
 
 # Variables
-allowed_route_table_ids = parse_allowed_route_table_ids()
 route_table_resources = tf.config(tfconfig.resources).type(const.route_table_type).resources
 
 # Check aws_route_table resources with inline route blocks
 route_table_violations = filter route_table_resources as _, res {
-	check_route_table_routes(res, allowed_route_table_ids) is true
+	check_route_table_routes(res, routeTableIds) is true
 }
 
 # Build violations list

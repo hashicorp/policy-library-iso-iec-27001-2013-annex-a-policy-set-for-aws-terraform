@@ -21,7 +21,7 @@ mock "report" {
 }
 
 param "IamInstanceProfileArnList" {
-  value = "arn:aws:iam::123456789012:instance-profile/ec2-instance-profile-name"
+  value = ["arn:aws:iam::123456789012:instance-profile/ec2-instance-profile-name"]
 }
 
 test {

@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "nodeTypes" {
-  value = "dc1.large,dc2.large"
+  value = ["dc1.large", "dc2.large"]
 }
 
 test {

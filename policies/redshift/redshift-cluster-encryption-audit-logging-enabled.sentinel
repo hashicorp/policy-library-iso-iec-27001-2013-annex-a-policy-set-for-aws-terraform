@@ -16,7 +16,7 @@ import "collection"
 param loggingEnabled default true
 param clusterDbEncrypted default true
 param kms_key_id default ""
-param nodeTypes default "dc1.large"
+param nodeTypes default ["dc1.large"]
 
 # Constants
 const = {
@@ -32,19 +32,6 @@ const = {
 }
 
 # Helper Functions
-# Parse CSV parameter into a list
-parse_node_types = func(csv_string) {
-	if csv_string is "" {
-		return []
-	}
-	types = strings.split(csv_string, ",")
-	# Trim whitespace from each node type
-	trimmed_types = map types as t {
-		strings.trim_space(t)
-	}
-	return collection.reject(trimmed_types, func(t) { return t is "" })
-}
-
 # Check if a cluster has associated aws_redshift_logging resource
 # Uses tfconfig to trace resource references
 has_logging_resource = func(cluster_address, tfconfig_resources) {
@@ -226,7 +213,6 @@ get_cluster_resources = func(resources) {
 }
 
 # Variables
-allowed_types = parse_node_types(nodeTypes)
 tfconfig_resources = tfconfig.resources
 cluster_resources = get_cluster_resources(tfconfig_resources)
 
@@ -244,8 +230,8 @@ create_violation_entry = func(addr, res, tfconfig_resources, allowed_types) {
 violations = []
 for cluster_resources as addr, res {
 	logging_result = has_logging_resource(addr, tfconfig_resources)
-	if not is_compliant(res, logging_result, allowed_types) {
-		violations = violations + [create_violation_entry(addr, res, tfconfig_resources, allowed_types)]
+	if not is_compliant(res, logging_result, nodeTypes) {
+		violations = violations + [create_violation_entry(addr, res, tfconfig_resources, nodeTypes)]
 	}
 }
 

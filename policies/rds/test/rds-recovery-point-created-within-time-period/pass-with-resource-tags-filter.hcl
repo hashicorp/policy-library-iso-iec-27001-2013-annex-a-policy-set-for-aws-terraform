@@ -20,7 +20,9 @@ mock "report" {
 }
 
 param "resourceTags" {
-  value = "{\"Environment\":\"production\"}"
+  value = {
+    Environment = "production"
+  }
 }
 
 test {

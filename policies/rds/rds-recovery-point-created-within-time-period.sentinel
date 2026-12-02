@@ -26,8 +26,8 @@ param recoveryPointAgeUnit default "days"
 # resourceId: Optional specific RDS instance/cluster ID to check
 param resourceId default ""
 
-# resourceTags: Optional tags to filter RDS instances (JSON format: {"tagkey":"tagValue"})
-param resourceTags default ""
+# resourceTags: Optional tags to filter RDS instances, as a map {"tagkey" = "tagValue"}. An empty map disables the filter.
+param resourceTags default {}
 
 # Constants
 const = {
@@ -58,44 +58,6 @@ validate_params = func() {
 		return false
 	}
 	return true
-}
-
-# Parse JSON-like tags string if provided
-# Expected format: {"key1":"value1","key2":"value2"}
-parse_resource_tags = func() {
-	if resourceTags == "" {
-		return {}
-	}
-
-	tags_map = {}
-
-	# Remove curly braces
-	clean_str = strings.trim_prefix(resourceTags, "{")
-	clean_str = strings.trim_suffix(clean_str, "}")
-
-	# Split by comma to get key-value pairs
-	if clean_str == "" {
-		return {}
-	}
-
-	pairs = strings.split(clean_str, ",")
-	for pairs as _, pair {
-		# Remove quotes and split by colon
-		pair_clean = strings.trim_prefix(pair, "\"")
-		pair_clean = strings.trim_suffix(pair_clean, "\"")
-
-		# Split each pair by ":"
-		kv = strings.split(pair_clean, "\":\"")
-		if length(kv) == 2 {
-			key = strings.trim_prefix(kv[0], "\"")
-			key = strings.trim_suffix(key, "\"")
-			value = strings.trim_prefix(kv[1], "\"")
-			value = strings.trim_suffix(value, "\"")
-			tags_map[key] = value
-		}
-	}
-
-	return tags_map
 }
 
 # Extract resource address from reference
@@ -177,8 +139,7 @@ matches_resource_id = func(res) {
 
 # Check if resource matches resourceTags filter
 matches_resource_tags = func(res) {
-	filter_tags = parse_resource_tags()
-	if length(filter_tags) == 0 {
+	if length(resourceTags) == 0 {
 		return true
 	}
 
@@ -186,7 +147,7 @@ matches_resource_tags = func(res) {
 	res_tags = maps.get(tags_config, "constant_value", {})
 
 	# Check if all filter tags match
-	for filter_tags as key, value {
+	for resourceTags as key, value {
 		res_value = maps.get(res_tags, key, "")
 		if res_value != value {
 			return false

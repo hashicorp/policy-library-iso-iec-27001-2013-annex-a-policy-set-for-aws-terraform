@@ -20,15 +20,15 @@ mock "report" {
 }
 
 param "awsPrincipals" {
-  value = "arn:aws:iam::111122223333:root , arn:aws:iam::444455556666:role/* , 777788889999"
+  value = ["arn:aws:iam::111122223333:root", "arn:aws:iam::444455556666:role/*", "777788889999"]
 }
 
 param "servicePrincipals" {
-  value = "cloudtrail.amazonaws.com , lambda.amazonaws.com"
+  value = ["cloudtrail.amazonaws.com", "lambda.amazonaws.com"]
 }
 
 param "ipAddresses" {
-  value = "10.0.0.1 , 192.168.1.0/24"
+  value = ["10.0.0.1", "192.168.1.0/24"]
 }
 
 test {
