@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "bucketNames" {
-  value = "allowed-bucket-1,allowed-bucket-2"
+  value = ["allowed-bucket-1", "allowed-bucket-2"]
 }
 
 test {

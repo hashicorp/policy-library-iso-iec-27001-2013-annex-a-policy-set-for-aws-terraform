@@ -27,5 +27,5 @@ test {
 }
 
 param "S3BucketNames" {
-  value = "important-bucket"
+  value = ["important-bucket"]
 }

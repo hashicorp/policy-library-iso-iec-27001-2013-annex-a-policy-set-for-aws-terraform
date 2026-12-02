@@ -20,9 +20,9 @@ import "types"
 
 # Params
 # principalArnList (Optional)
-# Type: CSV
-# Comma-separated list of AWS Identity and Access Management (IAM) Amazon Resource Names (ARNs) for the rule to NOT check.
-param principalArnList default ""
+# Type: list of strings
+# List of AWS Identity and Access Management (IAM) Amazon Resource Names (ARNs) for the rule to NOT check.
+param principalArnList default []
 
 # Constants
 const = {
@@ -50,36 +50,9 @@ get_constant_value = func(attr, fallback) {
 	return maps.get(attr, const.constant_value, fallback)
 }
 
-# Parse comma-separated list of principal ARNs
-get_excluded_principals = func() {
-	if principalArnList is "" {
-		return []
-	}
-
-	# Split by comma and trim whitespace
-	principals = strings.split(principalArnList, ",")
-	trimmed_principals = []
-	for principals as principal {
-		trimmed = strings.trim_space(principal)
-		if trimmed is not "" {
-			trimmed_principals = trimmed_principals + [trimmed]
-		}
-	}
-
-	return trimmed_principals
-}
-
 # Check if a principal ARN is in the exclusion list
 is_principal_excluded = func(principal_arn) {
-	excluded_principals = get_excluded_principals()
-
-	for excluded_principals as excluded {
-		if principal_arn is excluded {
-			return true
-		}
-	}
-
-	return false
+	return principal_arn in principalArnList
 }
 
 get_statement_principals = func(statement) {

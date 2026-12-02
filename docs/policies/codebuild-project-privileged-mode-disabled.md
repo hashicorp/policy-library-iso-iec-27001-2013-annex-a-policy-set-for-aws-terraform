@@ -6,7 +6,7 @@
 
 ## Description
 
-This control checks whether `aws_codebuild_project` resources have `environment[*].privileged_mode` disabled. It fails when privileged mode is enabled, unless the project name is explicitly included in the optional `exemptedProjects` CSV parameter.
+This control checks whether `aws_codebuild_project` resources have `environment[*].privileged_mode` disabled. It fails when privileged mode is enabled, unless the project name is explicitly included in the optional `exemptedProjects` list parameter.
 
 Privileged mode grants elevated permissions to the Docker daemon running in the build environment, allowing containers to run with extended privileges. While this may be necessary for certain build operations like building Docker images, it poses security risks by potentially allowing container escape and unauthorized access to the host system. Disabling privileged mode when not required follows the principle of least privilege and reduces the attack surface.
 

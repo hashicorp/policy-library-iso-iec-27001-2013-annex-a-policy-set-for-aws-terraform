@@ -21,7 +21,7 @@ mock "report" {
 }
 
 param "kmsKeyArns" {
-  value = "arn:aws:kms:us-east-1:123456789012:key/allowed-1111-2222-3333-444444444444"
+  value = ["arn:aws:kms:us-east-1:123456789012:key/allowed-1111-2222-3333-444444444444"]
 }
 
 test {

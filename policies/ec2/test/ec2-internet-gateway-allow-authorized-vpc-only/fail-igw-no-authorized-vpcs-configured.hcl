@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "authorized_vpc_ids" {
-  value = ""
+  value = []
 }
 
 test {

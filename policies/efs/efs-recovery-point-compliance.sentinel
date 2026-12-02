@@ -13,14 +13,13 @@ import "report" as report
 import "collection" as collection
 import "collection/maps" as maps
 import "strings"
-import "json"
 
 # Params
 # recovery_point_max_age_hours refers to the maximum time (in hours) since the last recovery point was created
 param recovery_point_max_age_hours default 24
 
-# resourceTags (Optional) - Tags of Amazon EFS File Systems for the rule to check, in JSON format {"tagkey" : "tagValue"}
-param resourceTags default ""
+# resourceTags (Optional) - Tags of Amazon EFS File Systems for the rule to check, as a map {"tagkey" = "tagValue"}. An empty map disables the filter.
+param resourceTags default {}
 
 # resourceId (Optional) - ID of EFS File System for the rule to check
 param resourceId default ""
@@ -101,14 +100,13 @@ matches_resource_id = func(res) {
 }
 
 matches_resource_tags = func(res) {
-	if resourceTags is "" {
+	if length(resourceTags) is 0 {
 		return true
 	}
 
-	filter_tags = json.unmarshal(resourceTags)
 	resource_tags = maps.get(res, "config.tags.constant_value", {})
 
-	for filter_tags as tag_key, tag_value {
+	for resourceTags as tag_key, tag_value {
 		if maps.get(resource_tags, tag_key, "") is not tag_value {
 			return false
 		}

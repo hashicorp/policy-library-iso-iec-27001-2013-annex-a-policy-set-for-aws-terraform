@@ -13,7 +13,8 @@ import "collection/maps" as maps
 import "strings"
 
 # Parameters
-param kmsKeyArns default ""
+# kmsKeyArns: Optional list of allowed KMS key ARNs
+param kmsKeyArns default []
 
 # Constants
 const = {
@@ -63,29 +64,11 @@ is_kms_key_configured = func(res, allowed_arns) {
 	return false
 }
 
-# Parse allowed KMS key ARNs from parameter
-parse_allowed_arns = func(arns_param) {
-	if arns_param is "" {
-		return []
-	}
-	# Split by comma and trim whitespace
-	arns = strings.split(arns_param, ",")
-	trimmed_arns = {}
-	for arns as arn {
-		trimmed = strings.trim_space(arn)
-		if trimmed != "" {
-			trimmed_arns[trimmed] = true
-		}
-	}
-	return keys(trimmed_arns)
-}
-
 # Variables
-allowed_kms_arns = parse_allowed_arns(kmsKeyArns)
 resources = tf.plan(tfplan.planned_values.resources).type(const.resource_type).resources
 
 violations = collection.reject(resources, func(res) {
-	return is_kms_key_configured(res, allowed_kms_arns)
+	return is_kms_key_configured(res, kmsKeyArns)
 })
 
 summary = {
@@ -94,7 +77,7 @@ summary = {
 		{
 			"address":        v.address,
 			"module_address": v.module_address,
-			"message":        generate_violation_message(v, allowed_kms_arns),
+			"message":        generate_violation_message(v, kmsKeyArns),
 		}
 	},
 }

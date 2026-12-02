@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "ipAddresses" {
-  value = "203.0.113.0/24, 10.0.0.0/8"
+  value = ["203.0.113.0/24", "10.0.0.0/8"]
 }
 
 test {

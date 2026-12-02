@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "authorized_vpc_ids" {
-  value = "vpc-authorized456"
+  value = ["vpc-authorized456"]
 }
 
 test {

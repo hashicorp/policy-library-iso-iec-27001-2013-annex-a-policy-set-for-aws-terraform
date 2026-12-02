@@ -13,8 +13,8 @@ import "collection" as collection
 import "strings"
 
 # Parameters
-# bucketNames: Comma-separated list of allowed S3 bucket names for storing audit logs
-param bucketNames default ""
+# bucketNames: List of allowed S3 bucket names for storing audit logs
+param bucketNames default []
 
 # Constants
 const = {
@@ -27,19 +27,6 @@ const = {
 }
 
 # Helper Functions
-# Parse CSV parameter into a list
-parse_bucket_names = func(csv_string) {
-	if csv_string is "" {
-		return []
-	}
-	buckets = strings.split(csv_string, ",")
-	# Trim whitespace from each bucket name
-	trimmed_buckets = map buckets as b {
-		strings.trim_space(b)
-	}
-	return collection.reject(trimmed_buckets, func(b) { return b is "" })
-}
-
 # Helper function to get config value
 get_config_value = func(res, attr_name, default_value) {
 	if "config" in res and attr_name in res.config {
@@ -172,7 +159,6 @@ get_cluster_resources = func(resources) {
 }
 
 # Variables
-allowed_buckets = parse_bucket_names(bucketNames)
 tfconfig_resources = tfconfig.resources
 cluster_resources = get_cluster_resources(tfconfig_resources)
 
@@ -190,8 +176,8 @@ create_violation_entry = func(addr, res, tfconfig_resources, allowed_buckets) {
 violations = []
 for cluster_resources as addr, res {
 	logging_result = has_logging_resource(addr, tfconfig_resources)
-	if not is_logging_compliant(res, logging_result, allowed_buckets) {
-		violations = violations + [create_violation_entry(addr, res, tfconfig_resources, allowed_buckets)]
+	if not is_logging_compliant(res, logging_result, bucketNames) {
+		violations = violations + [create_violation_entry(addr, res, tfconfig_resources, bucketNames)]
 	}
 }
 

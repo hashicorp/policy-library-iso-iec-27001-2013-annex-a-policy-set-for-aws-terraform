@@ -75,4 +75,4 @@ trace:
 - This policy depends on `aws_efs_file_system`, `aws_backup_selection`, and `aws_backup_plan`.
 - Relevant Terraform attributes are `aws_backup_selection.resources`, `aws_backup_selection.selection_tag`, `aws_backup_selection.condition`, `aws_backup_selection.not_resources`, and `aws_backup_plan.rule[].schedule`.
 - This is a plan-time approximation of the AWS Config rule because Terraform does not expose actual EFS recovery point timestamps.
-- `resourceTags`, `resourceId`, `recoveryPointAgeValue`, and `recoveryPointAgeUnit` are supported.
+- `resourceTags` (a map of tag key to tag value; an EFS file system is checked only if it has all of the tags, and an empty map disables the filter), `resourceId`, `recoveryPointAgeValue`, and `recoveryPointAgeUnit` are supported.

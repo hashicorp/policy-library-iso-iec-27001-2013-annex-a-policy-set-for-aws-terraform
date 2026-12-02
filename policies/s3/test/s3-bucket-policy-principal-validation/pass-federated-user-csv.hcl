@@ -20,7 +20,7 @@ mock "report" {
 }
 
 param "federatedUsers" {
-  value = "cognito-identity.amazonaws.com, arn:aws:iam::111122223333:saml-provider/my-provider"
+  value = ["cognito-identity.amazonaws.com", "arn:aws:iam::111122223333:saml-provider/my-provider"]
 }
 
 test {

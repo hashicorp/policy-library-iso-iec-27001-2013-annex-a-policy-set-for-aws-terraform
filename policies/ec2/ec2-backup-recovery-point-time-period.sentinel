@@ -13,7 +13,6 @@ import "report" as report
 import "collection" as collection
 import "collection/maps" as maps
 import "strings"
-import "json"
 
 # Parameters
 # max_recovery_point_age_hours refers to the maximum time period (in hours) within which
@@ -21,9 +20,9 @@ import "json"
 param max_recovery_point_age_hours default 24
 
 # resourceTags (Optional)
-# Type: String
-# Tags of Amazon EBS volumes for the rule to check, in JSON format {"tagkey" : "tagValue"}.
-param resourceTags default ""
+# Type: map of strings
+# Tags of Amazon EBS volumes for the rule to check, as a map {"tagkey" = "tagValue"}. An empty map disables the filter.
+param resourceTags default {}
 
 # resourceId (Optional)
 # Type: String
@@ -102,14 +101,13 @@ matches_resource_id = func(res) {
 
 # Check if resource matches the specified resourceTags filter
 matches_resource_tags = func(res) {
-	if resourceTags is "" {
+	if length(resourceTags) is 0 {
 		return true
 	}
 
-	filter_tags = json.unmarshal(resourceTags)
 	resource_tags = maps.get(res, "config.tags.constant_value", {})
 
-	for filter_tags as tag_key, tag_value {
+	for resourceTags as tag_key, tag_value {
 		resource_tag_value = maps.get(resource_tags, tag_key, "")
 		if resource_tag_value is not tag_value {
 			return false
