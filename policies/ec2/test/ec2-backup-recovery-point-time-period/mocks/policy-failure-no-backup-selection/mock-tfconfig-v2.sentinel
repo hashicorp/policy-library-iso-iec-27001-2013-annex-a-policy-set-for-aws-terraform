@@ -23,11 +23,6 @@ resources = {
 			"type": {
 				"constant_value": "gp3",
 			},
-			"tags": {
-				"constant_value": {
-					"Backup": "true",
-				},
-			},
 		},
 		"count":               {},
 		"depends_on":          [],
